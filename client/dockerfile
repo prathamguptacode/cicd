@@ -1,0 +1,20 @@
+FROM node:24-slim AS builder
+
+WORKDIR /app
+COPY package*.json ./
+RUN npm i
+COPY . .
+RUN npm run build
+
+
+
+
+FROM nginx AS runner
+
+WORKDIR /app
+COPY --from=builder /app/dist ./dist
+
+COPY ./nginx/nginx.conf /etc/nginx
+
+CMD ["nginx","-g","daemon off;"]
+

@@ -1,0 +1,14 @@
+services:
+  client:
+    build: ./client
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+
+  backend:
+    build: ./server
+    ports:
+      - "8000:2500"
+
+

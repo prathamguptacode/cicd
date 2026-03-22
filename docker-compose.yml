@@ -1,0 +1,22 @@
+services:
+  client:
+    build:
+      context: ./client
+      target: builder
+    volumes:
+      - "./client:/app"
+      - "/app/node_modules"
+    command: ["npm", "run", "dev-doc"]
+    ports:
+      - "80:5173"
+
+  backend:
+    build:
+      context: ./server
+      target: builder
+    volumes:
+      - "./server:/app"
+      - "/app/node_modules"
+    command: ["npx","tsx","--watch","./src/server.ts"]
+    ports:
+      - "8000:2500"
